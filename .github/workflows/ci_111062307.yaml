@@ -34,6 +34,7 @@ jobs:
         run: npm test -- --reporter=default --reporter=junit --outputFile=reports/vitest-junit.xml
 
       - name: Upload JUnit report artifact
+        if: ${{ env.ACTIONS_RUNTIME_TOKEN }}
         uses: actions/upload-artifact@v4
         with:
           name: vitest-junit-report

@@ -19,5 +19,6 @@ export function buildApp(options: FastifyServerOptions = {}) {
     };
   });
 
+  const badString: string = 123;
   return app;
 }

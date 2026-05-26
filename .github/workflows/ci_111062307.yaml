@@ -1,0 +1,43 @@
+name: CI - 12345678
+
+on:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  ci:
+    name: CI checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Prettier format check
+        run: npm run format:check
+
+      - name: Run tests and generate JUnit report
+        run: |
+          mkdir -p reports
+          npm test -- --reporter=default --reporter=junit --outputFile.junit=reports/vitest-junit.xml
+
+      - name: Upload Vitest JUnit test report
+        if: always()
+        uses: actions/upload-test-report@v3
+        with:
+          test-report-files: reports/vitest-junit.xml

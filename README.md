@@ -180,6 +180,22 @@ act push
 docker images
 ```
 
+### Assignment CI workflow
+
+已新增檔案：`.github/workflows/ci_12345678.yaml`
+
+這個 workflow 會在 `push` 時自動執行，並包含三個關鍵檢查項目：
+
+- TypeScript typecheck：`npm run typecheck`
+- Prettier 檢查：`npm run format:check`
+- Vitest 測試：`npm test -- --reporter=default --reporter=junit --outputFile.junit=reports/vitest-junit.xml`
+
+若任一檢查失敗，GitHub Actions pipeline 會報告失敗。
+
+同時使用 `actions/upload-test-report@v3` 上傳 JUnit 測試結果，讓測試結果可以在 GitHub Actions 的結果頁面看到。
+
+> 注意：請將檔名 `ci_12345678.yaml` 改成你自己的學號格式，如 `ci_學號.yaml`。
+
 ## 思考
 
 - 如何設計 CI Pipeline 以確保程式碼品質

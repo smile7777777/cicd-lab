@@ -38,8 +38,3 @@ jobs:
         with:
           name: vitest-junit-report
           path: reports/vitest-junit.xml
-
-      - name: Upload test report to GitHub Actions summary
-        uses: actions/upload-test-report@v3
-        with:
-          test-results: reports/vitest-junit.xml

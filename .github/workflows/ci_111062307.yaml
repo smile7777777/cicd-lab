@@ -1,4 +1,4 @@
-name: CI - 12345678
+name: CI - 111062307
 
 on:
   push:
@@ -36,8 +36,10 @@ jobs:
           mkdir -p reports
           npm test -- --reporter=default --reporter=junit --outputFile.junit=reports/vitest-junit.xml
 
-      - name: Upload Vitest JUnit test report
+      - name: Upload Vitest JUnit test report artifact
         if: always()
-        uses: actions/upload-test-report@v3
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
         with:
-          test-report-files: reports/vitest-junit.xml
+          name: vitest-junit-report
+          path: reports/vitest-junit.xml

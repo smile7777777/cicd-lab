@@ -1,0 +1,45 @@
+name: CI 111062307
+
+on:
+  push:
+    branches:
+      - '**'
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Prettier format check
+        run: npm run format:check
+
+      - name: Run tests and generate JUnit report
+        run: npm test -- --reporter=default --reporter=junit --outputFile=reports/vitest-junit.xml
+
+      - name: Upload JUnit report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-junit-report
+          path: reports/vitest-junit.xml
+
+      - name: Upload test report to GitHub Actions summary
+        uses: actions/upload-test-report@v3
+        with:
+          test-results: reports/vitest-junit.xml
